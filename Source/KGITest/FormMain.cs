@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Q1_WarrantSystem;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,14 @@ namespace KGITest
         public FormMain()
         {
             InitializeComponent();
+
+            btnQ1.Click += BtnQ1_Click;
+        }
+
+        private void BtnQ1_Click(object sender, EventArgs e)
+        {
+            FormWarrantTrialLog form = new FormWarrantTrialLog() { WindowState = FormWindowState.Maximized };
+            form.Show();
         }
     }
 }

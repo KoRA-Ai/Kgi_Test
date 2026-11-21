@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DsQ1" targetNamespace="http://tempuri.org/DsQ1.xsd" xmlns:mstns="http://tempuri.org/DsQ1.xsd" xmlns="http://tempuri.org/DsQ1.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="KGI_TESTConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="KGI_TESTConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.Q1_WarrantSystem.Properties.Settings.GlobalReference.Default.KGI_TESTConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DsQ1" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="DsQ1" msprop:Generator_UserDSName="DsQ1">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Warrant_Master" msprop:Generator_TableClassName="Warrant_MasterDataTable" msprop:Generator_TableVarName="tableWarrant_Master" msprop:Generator_TablePropName="Warrant_Master" msprop:Generator_RowDeletingName="Warrant_MasterRowDeleting" msprop:Generator_RowChangingName="Warrant_MasterRowChanging" msprop:Generator_RowEvHandlerName="Warrant_MasterRowChangeEventHandler" msprop:Generator_RowDeletedName="Warrant_MasterRowDeleted" msprop:Generator_UserTableName="Warrant_Master" msprop:Generator_RowChangedName="Warrant_MasterRowChanged" msprop:Generator_RowEvArgName="Warrant_MasterRowChangeEvent" msprop:Generator_RowClassName="Warrant_MasterRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Warrant_ID" msprop:Generator_ColumnVarNameInTable="columnWarrant_ID" msprop:Generator_ColumnPropNameInRow="Warrant_ID" msprop:Generator_ColumnPropNameInTable="Warrant_IDColumn" msprop:Generator_UserColumnName="Warrant_ID">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Strike_Price" msprop:Generator_ColumnVarNameInTable="columnStrike_Price" msprop:Generator_ColumnPropNameInRow="Strike_Price" msprop:Generator_ColumnPropNameInTable="Strike_PriceColumn" msprop:Generator_UserColumnName="Strike_Price" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Conversion_Ratio" msprop:Generator_ColumnVarNameInTable="columnConversion_Ratio" msprop:Generator_ColumnPropNameInRow="Conversion_Ratio" msprop:Generator_ColumnPropNameInTable="Conversion_RatioColumn" msprop:Generator_UserColumnName="Conversion_Ratio" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Warrant_Type" msprop:Generator_ColumnVarNameInTable="columnWarrant_Type" msprop:Generator_ColumnPropNameInRow="Warrant_Type" msprop:Generator_ColumnPropNameInTable="Warrant_TypeColumn" msprop:Generator_UserColumnName="Warrant_Type" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="4" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Position_Qty" msprop:Generator_ColumnVarNameInTable="columnPosition_Qty" msprop:Generator_ColumnPropNameInRow="Position_Qty" msprop:Generator_ColumnPropNameInTable="Position_QtyColumn" msprop:Generator_UserColumnName="Position_Qty" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Warrant_Trial_Log" msprop:Generator_TableClassName="Warrant_Trial_LogDataTable" msprop:Generator_TableVarName="tableWarrant_Trial_Log" msprop:Generator_TablePropName="Warrant_Trial_Log" msprop:Generator_RowDeletingName="Warrant_Trial_LogRowDeleting" msprop:Generator_RowChangingName="Warrant_Trial_LogRowChanging" msprop:Generator_RowEvHandlerName="Warrant_Trial_LogRowChangeEventHandler" msprop:Generator_RowDeletedName="Warrant_Trial_LogRowDeleted" msprop:Generator_UserTableName="Warrant_Trial_Log" msprop:Generator_RowChangedName="Warrant_Trial_LogRowChanged" msprop:Generator_RowEvArgName="Warrant_Trial_LogRowChangeEvent" msprop:Generator_RowClassName="Warrant_Trial_LogRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Log_ID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msdata:AutoIncrementSeed="-1" msdata:AutoIncrementStep="-1" msprop:Generator_ColumnVarNameInTable="columnLog_ID" msprop:Generator_ColumnPropNameInRow="Log_ID" msprop:Generator_ColumnPropNameInTable="Log_IDColumn" msprop:Generator_UserColumnName="Log_ID" type="xs:int" />
+              <xs:element name="Warrant_ID" msprop:Generator_ColumnVarNameInTable="columnWarrant_ID" msprop:Generator_ColumnPropNameInRow="Warrant_ID" msprop:Generator_ColumnPropNameInTable="Warrant_IDColumn" msprop:Generator_UserColumnName="Warrant_ID" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Market_Price" msprop:Generator_ColumnVarNameInTable="columnMarket_Price" msprop:Generator_ColumnPropNameInRow="Market_Price" msprop:Generator_ColumnPropNameInTable="Market_PriceColumn" msprop:Generator_UserColumnName="Market_Price" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Theory_Price" msprop:Generator_ColumnVarNameInTable="columnTheory_Price" msprop:Generator_ColumnPropNameInRow="Theory_Price" msprop:Generator_ColumnPropNameInTable="Theory_PriceColumn" msprop:Generator_UserColumnName="Theory_Price" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Hedge_Qty" msprop:Generator_ColumnVarNameInTable="columnHedge_Qty" msprop:Generator_ColumnPropNameInRow="Hedge_Qty" msprop:Generator_ColumnPropNameInTable="Hedge_QtyColumn" msprop:Generator_UserColumnName="Hedge_Qty" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Created_Time" msprop:Generator_ColumnVarNameInTable="columnCreated_Time" msprop:Generator_ColumnPropNameInRow="Created_Time" msprop:Generator_ColumnPropNameInTable="Created_TimeColumn" msprop:Generator_UserColumnName="Created_Time" type="xs:dateTime" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:Warrant_Master" />
+      <xs:field xpath="mstns:Warrant_ID" />
+    </xs:unique>
+    <xs:unique name="Warrant_Trial_Log_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:Warrant_Trial_Log" />
+      <xs:field xpath="mstns:Log_ID" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>
