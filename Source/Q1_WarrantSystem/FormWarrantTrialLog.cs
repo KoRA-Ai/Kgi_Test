@@ -17,11 +17,16 @@ namespace Q1_WarrantSystem
         private string TrialLogTableName = "Warrant_Trial_Log";
         private string MasterQuerySql;
         private string TrialLogQuerySql;
-        private DataGridViewRow currentRow = null;
+        private DataGridViewRow currentMasterRow;
+        private WarrantMaster currentMaster;
 
         public FormWarrantTrialLog()
         {
             InitializeComponent();
+            numMarketPrice.Maximum = decimal.MaxValue;
+            numHedgeQty.Maximum = decimal.MaxValue;
+            numTheoryPrice.Maximum = decimal.MaxValue;
+
             MasterQuerySql = $"select * from {MasterTableName} WHERE {{0}}";
             TrialLogQuerySql = $"select top 10 * from {TrialLogTableName} WHERE {{0}} order by Created_Time desc";
 
@@ -34,20 +39,46 @@ namespace Q1_WarrantSystem
             btnQuery.Click += BtnQuery_Click;
             btnSaveTrial.Click += BtnSaveTrial_Click;
 
+            numMarketPrice.ValueChanged += NumMarketPrice_ValueChanged;
+
             grdWarrantMaster.CurrentCellChanged += GrdWarrantMaster_CurrentCellChanged;
+        }
+
+        private void NumMarketPrice_ValueChanged(object sender, EventArgs e)
+        {
+            decimal marketPrice = numMarketPrice.Value;
+
+            numTheoryPrice.Value = CalcFuncs.CalcTheoryPrice(marketPrice, currentMaster);
+
+            numHedgeQty.Value = CalcFuncs.CalcHedgeQty(marketPrice, currentMaster);
         }
 
         private void GrdWarrantMaster_CurrentCellChanged(object sender, EventArgs e)
         {
-            if (grdWarrantMaster.CurrentRow == currentRow) return;
+            if (grdWarrantMaster.CurrentRow == currentMasterRow) return;
 
-            currentRow = grdWarrantMaster.CurrentRow;
+            SetDefaultValue();
 
-            DataRowView rowView = currentRow?.DataBoundItem as DataRowView;
-            if (rowView == null) return;
+            currentMasterRow = grdWarrantMaster.CurrentRow;
 
-            string warrantId = rowView["Warrant_ID"].ToString();
-            LoadTrialLogData(string.Format(TrialLogQuerySql, $"Warrant_ID = '{warrantId}'"));
+            DataRowView rowView = currentMasterRow?.DataBoundItem as DataRowView;
+            if (rowView == null)
+            {
+                btnSaveTrial.Enabled = false;
+                return;
+            }
+            btnSaveTrial.Enabled = true;
+
+            currentMaster = new WarrantMaster(rowView["Warrant_ID"].ToString(), Convert.ToDecimal(rowView["Strike_Price"]), Convert.ToDecimal(rowView["Conversion_Ratio"]), rowView["Warrant_Type"].ToString(), Convert.ToInt32(rowView["Position_Qty"]));
+            tbWarrantID.Text = currentMaster.WarrantID;
+            LoadTrialLogData(string.Format(TrialLogQuerySql, $"Warrant_ID = '{currentMaster.WarrantID}'"));
+        }
+
+        private void SetDefaultValue()
+        {
+            numMarketPrice.Value = 0;
+            numHedgeQty.Value = 0;
+            numTheoryPrice.Value = 0;
         }
 
         private void BtnQuery_Click(object sender, EventArgs e)
@@ -73,10 +104,41 @@ namespace Q1_WarrantSystem
 
         private void BtnSaveTrial_Click(object sender, EventArgs e)
         {
-            SqlFuncs.DoExecSql($@"INSERT {TrialLogTableName}
+            if (numMarketPrice.Value <= 0 || numMarketPrice.Text == string.Empty)
+            {
+                MessageBox.Show("標的股價需大於0");
+                return;
+            }
+            try
+            {
+                SqlFuncs.DoExecSql($@"INSERT {TrialLogTableName}
 SELECT '{tbWarrantID.Text}', {numMarketPrice.Value}, {numTheoryPrice.Value}, {numHedgeQty.Value}, getdate()");
+                LoadTrialLogData(string.Format(TrialLogQuerySql, $"Warrant_ID = '{currentMaster.WarrantID}'"));
+                MessageBox.Show("儲存成功");
+            }
+            catch
+            {
+                throw;
+            }
+        }
+    }
 
-            LoadTrialLogData(string.Format(TrialLogQuerySql, $"Warrant_ID like '%{tbQueryWarrantID.Text}%'"));
+    public struct WarrantMaster
+    {
+        public string WarrantID;
+        public decimal StrikePrice;
+        public decimal ConversionRatio;
+        public string WarrantType;
+        public int PositionQty;
+
+        public WarrantMaster(string warrantId, decimal strikePrice, decimal conversionRatio,
+                      string warrantType, int positionQty)
+        {
+            WarrantID = warrantId;
+            StrikePrice = strikePrice;
+            ConversionRatio = conversionRatio;
+            WarrantType = warrantType;
+            PositionQty = positionQty;
         }
     }
 }

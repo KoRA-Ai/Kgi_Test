@@ -92,7 +92,7 @@ namespace Q1_WarrantSystem
             this.pnlMaster.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlMaster.Location = new System.Drawing.Point(0, 0);
             this.pnlMaster.Name = "pnlMaster";
-            this.pnlMaster.Size = new System.Drawing.Size(544, 941);
+            this.pnlMaster.Size = new System.Drawing.Size(543, 940);
             this.pnlMaster.TabIndex = 0;
             // 
             // splitContainer2
@@ -111,8 +111,8 @@ namespace Q1_WarrantSystem
             // splitContainer2.Panel2
             // 
             this.splitContainer2.Panel2.Controls.Add(this.grdWarrantMaster);
-            this.splitContainer2.Size = new System.Drawing.Size(542, 939);
-            this.splitContainer2.SplitterDistance = 120;
+            this.splitContainer2.Size = new System.Drawing.Size(541, 938);
+            this.splitContainer2.SplitterDistance = 118;
             this.splitContainer2.TabIndex = 4;
             // 
             // btnQuery
@@ -120,7 +120,7 @@ namespace Q1_WarrantSystem
             this.btnQuery.Font = new System.Drawing.Font("PMingLiU", 10F);
             this.btnQuery.Location = new System.Drawing.Point(346, 58);
             this.btnQuery.Name = "btnQuery";
-            this.btnQuery.Size = new System.Drawing.Size(155, 38);
+            this.btnQuery.Size = new System.Drawing.Size(154, 38);
             this.btnQuery.TabIndex = 2;
             this.btnQuery.Text = "查詢";
             this.btnQuery.UseVisualStyleBackColor = true;
@@ -128,9 +128,9 @@ namespace Q1_WarrantSystem
             // lbQueryWarrantID
             // 
             this.lbQueryWarrantID.Font = new System.Drawing.Font("PMingLiU", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.lbQueryWarrantID.Location = new System.Drawing.Point(65, 64);
+            this.lbQueryWarrantID.Location = new System.Drawing.Point(64, 64);
             this.lbQueryWarrantID.Name = "lbQueryWarrantID";
-            this.lbQueryWarrantID.Size = new System.Drawing.Size(100, 23);
+            this.lbQueryWarrantID.Size = new System.Drawing.Size(100, 22);
             this.lbQueryWarrantID.TabIndex = 0;
             this.lbQueryWarrantID.Text = "權證代碼";
             this.lbQueryWarrantID.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -138,6 +138,7 @@ namespace Q1_WarrantSystem
             // tbQueryWarrantID
             // 
             this.tbQueryWarrantID.Location = new System.Drawing.Point(171, 60);
+            this.tbQueryWarrantID.MaxLength = 10;
             this.tbQueryWarrantID.Name = "tbQueryWarrantID";
             this.tbQueryWarrantID.Size = new System.Drawing.Size(169, 29);
             this.tbQueryWarrantID.TabIndex = 1;
@@ -157,9 +158,10 @@ namespace Q1_WarrantSystem
             this.grdWarrantMaster.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grdWarrantMaster.Location = new System.Drawing.Point(0, 0);
             this.grdWarrantMaster.Name = "grdWarrantMaster";
+            this.grdWarrantMaster.ReadOnly = true;
             this.grdWarrantMaster.RowHeadersWidth = 62;
             this.grdWarrantMaster.RowTemplate.Height = 31;
-            this.grdWarrantMaster.Size = new System.Drawing.Size(542, 815);
+            this.grdWarrantMaster.Size = new System.Drawing.Size(541, 816);
             this.grdWarrantMaster.TabIndex = 3;
             // 
             // warrantIDDataGridViewTextBoxColumn
@@ -168,6 +170,7 @@ namespace Q1_WarrantSystem
             this.warrantIDDataGridViewTextBoxColumn.HeaderText = "Warrant_ID";
             this.warrantIDDataGridViewTextBoxColumn.MinimumWidth = 8;
             this.warrantIDDataGridViewTextBoxColumn.Name = "warrantIDDataGridViewTextBoxColumn";
+            this.warrantIDDataGridViewTextBoxColumn.ReadOnly = true;
             this.warrantIDDataGridViewTextBoxColumn.Width = 150;
             // 
             // strikePriceDataGridViewTextBoxColumn
@@ -176,6 +179,7 @@ namespace Q1_WarrantSystem
             this.strikePriceDataGridViewTextBoxColumn.HeaderText = "Strike_Price";
             this.strikePriceDataGridViewTextBoxColumn.MinimumWidth = 8;
             this.strikePriceDataGridViewTextBoxColumn.Name = "strikePriceDataGridViewTextBoxColumn";
+            this.strikePriceDataGridViewTextBoxColumn.ReadOnly = true;
             this.strikePriceDataGridViewTextBoxColumn.Width = 150;
             // 
             // conversionRatioDataGridViewTextBoxColumn
@@ -184,6 +188,7 @@ namespace Q1_WarrantSystem
             this.conversionRatioDataGridViewTextBoxColumn.HeaderText = "Conversion_Ratio";
             this.conversionRatioDataGridViewTextBoxColumn.MinimumWidth = 8;
             this.conversionRatioDataGridViewTextBoxColumn.Name = "conversionRatioDataGridViewTextBoxColumn";
+            this.conversionRatioDataGridViewTextBoxColumn.ReadOnly = true;
             this.conversionRatioDataGridViewTextBoxColumn.Width = 150;
             // 
             // warrantTypeDataGridViewTextBoxColumn
@@ -192,6 +197,7 @@ namespace Q1_WarrantSystem
             this.warrantTypeDataGridViewTextBoxColumn.HeaderText = "Warrant_Type";
             this.warrantTypeDataGridViewTextBoxColumn.MinimumWidth = 8;
             this.warrantTypeDataGridViewTextBoxColumn.Name = "warrantTypeDataGridViewTextBoxColumn";
+            this.warrantTypeDataGridViewTextBoxColumn.ReadOnly = true;
             this.warrantTypeDataGridViewTextBoxColumn.Width = 150;
             // 
             // positionQtyDataGridViewTextBoxColumn
@@ -200,6 +206,7 @@ namespace Q1_WarrantSystem
             this.positionQtyDataGridViewTextBoxColumn.HeaderText = "Position_Qty";
             this.positionQtyDataGridViewTextBoxColumn.MinimumWidth = 8;
             this.positionQtyDataGridViewTextBoxColumn.Name = "positionQtyDataGridViewTextBoxColumn";
+            this.positionQtyDataGridViewTextBoxColumn.ReadOnly = true;
             this.positionQtyDataGridViewTextBoxColumn.Width = 150;
             // 
             // dsQ1BindingSource
@@ -219,7 +226,7 @@ namespace Q1_WarrantSystem
             this.pnlTrial.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlTrial.Location = new System.Drawing.Point(0, 0);
             this.pnlTrial.Name = "pnlTrial";
-            this.pnlTrial.Size = new System.Drawing.Size(1356, 941);
+            this.pnlTrial.Size = new System.Drawing.Size(1357, 940);
             this.pnlTrial.TabIndex = 1;
             // 
             // splitContainer3
@@ -244,8 +251,8 @@ namespace Q1_WarrantSystem
             // splitContainer3.Panel2
             // 
             this.splitContainer3.Panel2.Controls.Add(this.grdTrialLog);
-            this.splitContainer3.Size = new System.Drawing.Size(1354, 939);
-            this.splitContainer3.SplitterDistance = 210;
+            this.splitContainer3.Size = new System.Drawing.Size(1355, 938);
+            this.splitContainer3.SplitterDistance = 208;
             this.splitContainer3.TabIndex = 13;
             // 
             // lbWarrantID
@@ -253,7 +260,7 @@ namespace Q1_WarrantSystem
             this.lbWarrantID.Font = new System.Drawing.Font("PMingLiU", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.lbWarrantID.Location = new System.Drawing.Point(21, 58);
             this.lbWarrantID.Name = "lbWarrantID";
-            this.lbWarrantID.Size = new System.Drawing.Size(100, 23);
+            this.lbWarrantID.Size = new System.Drawing.Size(100, 22);
             this.lbWarrantID.TabIndex = 3;
             this.lbWarrantID.Text = "權證代碼";
             this.lbWarrantID.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -263,30 +270,33 @@ namespace Q1_WarrantSystem
             this.lbHedgeQty.Font = new System.Drawing.Font("PMingLiU", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.lbHedgeQty.Location = new System.Drawing.Point(303, 166);
             this.lbHedgeQty.Name = "lbHedgeQty";
-            this.lbHedgeQty.Size = new System.Drawing.Size(153, 23);
+            this.lbHedgeQty.Size = new System.Drawing.Size(153, 22);
             this.lbHedgeQty.TabIndex = 11;
             this.lbHedgeQty.Text = "建議避險張數";
             this.lbHedgeQty.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // tbWarrantID
             // 
-            this.tbWarrantID.Location = new System.Drawing.Point(127, 54);
+            this.tbWarrantID.Location = new System.Drawing.Point(128, 54);
             this.tbWarrantID.Name = "tbWarrantID";
+            this.tbWarrantID.ReadOnly = true;
             this.tbWarrantID.Size = new System.Drawing.Size(169, 29);
             this.tbWarrantID.TabIndex = 4;
             // 
             // numHedgeQty
             // 
-            this.numHedgeQty.Location = new System.Drawing.Point(462, 163);
+            this.numHedgeQty.DecimalPlaces = 2;
+            this.numHedgeQty.Location = new System.Drawing.Point(462, 164);
             this.numHedgeQty.Name = "numHedgeQty";
-            this.numHedgeQty.Size = new System.Drawing.Size(169, 29);
+            this.numHedgeQty.Size = new System.Drawing.Size(170, 29);
             this.numHedgeQty.TabIndex = 10;
             // 
             // numMarketPrice
             // 
-            this.numMarketPrice.Location = new System.Drawing.Point(127, 114);
+            this.numMarketPrice.DecimalPlaces = 4;
+            this.numMarketPrice.Location = new System.Drawing.Point(128, 114);
             this.numMarketPrice.Name = "numMarketPrice";
-            this.numMarketPrice.Size = new System.Drawing.Size(169, 29);
+            this.numMarketPrice.Size = new System.Drawing.Size(170, 29);
             this.numMarketPrice.TabIndex = 5;
             // 
             // lbTheoryPrice
@@ -294,7 +304,7 @@ namespace Q1_WarrantSystem
             this.lbTheoryPrice.Font = new System.Drawing.Font("PMingLiU", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.lbTheoryPrice.Location = new System.Drawing.Point(21, 166);
             this.lbTheoryPrice.Name = "lbTheoryPrice";
-            this.lbTheoryPrice.Size = new System.Drawing.Size(100, 23);
+            this.lbTheoryPrice.Size = new System.Drawing.Size(100, 22);
             this.lbTheoryPrice.TabIndex = 9;
             this.lbTheoryPrice.Text = "理論價值";
             this.lbTheoryPrice.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -311,9 +321,10 @@ namespace Q1_WarrantSystem
             // 
             // numTheoryPrice
             // 
-            this.numTheoryPrice.Location = new System.Drawing.Point(127, 163);
+            this.numTheoryPrice.DecimalPlaces = 4;
+            this.numTheoryPrice.Location = new System.Drawing.Point(128, 164);
             this.numTheoryPrice.Name = "numTheoryPrice";
-            this.numTheoryPrice.Size = new System.Drawing.Size(169, 29);
+            this.numTheoryPrice.Size = new System.Drawing.Size(170, 29);
             this.numTheoryPrice.TabIndex = 8;
             // 
             // lbMarketPrice
@@ -321,7 +332,7 @@ namespace Q1_WarrantSystem
             this.lbMarketPrice.Font = new System.Drawing.Font("PMingLiU", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.lbMarketPrice.Location = new System.Drawing.Point(21, 117);
             this.lbMarketPrice.Name = "lbMarketPrice";
-            this.lbMarketPrice.Size = new System.Drawing.Size(100, 23);
+            this.lbMarketPrice.Size = new System.Drawing.Size(100, 22);
             this.lbMarketPrice.TabIndex = 7;
             this.lbMarketPrice.Text = "標的股價";
             this.lbMarketPrice.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -342,9 +353,10 @@ namespace Q1_WarrantSystem
             this.grdTrialLog.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grdTrialLog.Location = new System.Drawing.Point(0, 0);
             this.grdTrialLog.Name = "grdTrialLog";
+            this.grdTrialLog.ReadOnly = true;
             this.grdTrialLog.RowHeadersWidth = 62;
             this.grdTrialLog.RowTemplate.Height = 31;
-            this.grdTrialLog.Size = new System.Drawing.Size(1354, 725);
+            this.grdTrialLog.Size = new System.Drawing.Size(1355, 726);
             this.grdTrialLog.TabIndex = 12;
             // 
             // logIDDataGridViewTextBoxColumn
@@ -362,6 +374,7 @@ namespace Q1_WarrantSystem
             this.warrantIDDataGridViewTextBoxColumn1.HeaderText = "Warrant_ID";
             this.warrantIDDataGridViewTextBoxColumn1.MinimumWidth = 8;
             this.warrantIDDataGridViewTextBoxColumn1.Name = "warrantIDDataGridViewTextBoxColumn1";
+            this.warrantIDDataGridViewTextBoxColumn1.ReadOnly = true;
             this.warrantIDDataGridViewTextBoxColumn1.Width = 150;
             // 
             // marketPriceDataGridViewTextBoxColumn
@@ -370,6 +383,7 @@ namespace Q1_WarrantSystem
             this.marketPriceDataGridViewTextBoxColumn.HeaderText = "Market_Price";
             this.marketPriceDataGridViewTextBoxColumn.MinimumWidth = 8;
             this.marketPriceDataGridViewTextBoxColumn.Name = "marketPriceDataGridViewTextBoxColumn";
+            this.marketPriceDataGridViewTextBoxColumn.ReadOnly = true;
             this.marketPriceDataGridViewTextBoxColumn.Width = 150;
             // 
             // theoryPriceDataGridViewTextBoxColumn
@@ -378,6 +392,7 @@ namespace Q1_WarrantSystem
             this.theoryPriceDataGridViewTextBoxColumn.HeaderText = "Theory_Price";
             this.theoryPriceDataGridViewTextBoxColumn.MinimumWidth = 8;
             this.theoryPriceDataGridViewTextBoxColumn.Name = "theoryPriceDataGridViewTextBoxColumn";
+            this.theoryPriceDataGridViewTextBoxColumn.ReadOnly = true;
             this.theoryPriceDataGridViewTextBoxColumn.Width = 150;
             // 
             // hedgeQtyDataGridViewTextBoxColumn
@@ -386,6 +401,7 @@ namespace Q1_WarrantSystem
             this.hedgeQtyDataGridViewTextBoxColumn.HeaderText = "Hedge_Qty";
             this.hedgeQtyDataGridViewTextBoxColumn.MinimumWidth = 8;
             this.hedgeQtyDataGridViewTextBoxColumn.Name = "hedgeQtyDataGridViewTextBoxColumn";
+            this.hedgeQtyDataGridViewTextBoxColumn.ReadOnly = true;
             this.hedgeQtyDataGridViewTextBoxColumn.Width = 150;
             // 
             // createdTimeDataGridViewTextBoxColumn
@@ -394,6 +410,7 @@ namespace Q1_WarrantSystem
             this.createdTimeDataGridViewTextBoxColumn.HeaderText = "Created_Time";
             this.createdTimeDataGridViewTextBoxColumn.MinimumWidth = 8;
             this.createdTimeDataGridViewTextBoxColumn.Name = "createdTimeDataGridViewTextBoxColumn";
+            this.createdTimeDataGridViewTextBoxColumn.ReadOnly = true;
             this.createdTimeDataGridViewTextBoxColumn.Width = 150;
             // 
             // splitContainer1
@@ -409,15 +426,15 @@ namespace Q1_WarrantSystem
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.pnlTrial);
-            this.splitContainer1.Size = new System.Drawing.Size(1904, 941);
-            this.splitContainer1.SplitterDistance = 544;
+            this.splitContainer1.Size = new System.Drawing.Size(1904, 940);
+            this.splitContainer1.SplitterDistance = 543;
             this.splitContainer1.TabIndex = 2;
             // 
             // FormWarrantTrialLog
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 18F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1904, 941);
+            this.ClientSize = new System.Drawing.Size(1904, 940);
             this.Controls.Add(this.splitContainer1);
             this.Name = "FormWarrantTrialLog";
             this.Text = "FormWarrantTrialLog";

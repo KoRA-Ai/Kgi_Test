@@ -6,6 +6,7 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KGITest", "KGITest\KGITest.csproj", "{FC22B0BD-6432-4CE9-A6AA-8A06FD2C2BAE}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Q1_WarrantSystem", "Q1_WarrantSystem\Q1_WarrantSystem.csproj", "{E7D65795-9D37-4C62-9C05-342BB63CFB35}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BaseLogic", "BaseLogic\BaseLogic.csproj", "{E77A8DF1-D0F1-47CC-B4E5-41FF8AE3145F}"
 EndProject
 Global
