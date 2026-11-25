@@ -1,0 +1,4 @@
+(db server name)
+(database name)
+(user id )
+(password)
