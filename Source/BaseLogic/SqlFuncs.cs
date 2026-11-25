@@ -51,17 +51,19 @@ namespace BaseLogic
                 if (parameters != null)
                     cmd.Parameters.AddRange(parameters);
 
-                SqlTransaction transaction = conn.BeginTransaction(IsolationLevel.ReadCommitted);
-                cmd.Transaction = transaction;
-                try
+                using (SqlTransaction transaction = conn.BeginTransaction(IsolationLevel.ReadCommitted))
                 {
-                    conn.BeginTransaction();
-                    cnt = cmd.ExecuteNonQuery();
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
+                    cmd.Transaction = transaction;
+                    try
+                    {
+                        cnt = cmd.ExecuteNonQuery();
+                        transaction.Commit();
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
                 }
             }
             return (cnt != -1);
